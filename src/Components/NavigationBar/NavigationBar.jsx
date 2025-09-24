@@ -46,7 +46,7 @@ function NavigationBar() {
             <Nav.Link href="/about" className="text-light text-capitalize">
               About
             </Nav.Link>
-            <Nav.Link href="/ReviewDetail" className="text-light">
+            <Nav.Link href="/ReviewList" className="text-light">
               Review
             </Nav.Link>
           </Nav>

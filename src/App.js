@@ -14,11 +14,11 @@ import FrenchRivieraDetail from "./Components/FrenchRivieraDetail/FrenchRivieraD
 import FujiDetail from "./Components/FujiDetail/FujiDetail";
 import FushimiDetail from "./Components/FushimiDetail/FushimiDetail";
 import DisneylandDetail from "./Components/DisneylandDetail/DisneylandDetail";
-import Login from './Components/Login/Login';
-import SignUp from './Components/SignUp/SignUp';
-import ReviewAdd from './Components/ReviewAdd/ReviewAdd';
-import ReviewDetail from './Components/ReviewDetail/ReviewDetail';
-
+import Login from "./Components/Login/Login";
+import SignUp from "./Components/SignUp/SignUp";
+import ReviewAdd from "./Components/ReviewAdd/ReviewAdd";
+import ReviewList from "./Components/ReviewList/ReviewList.jsx";
+import ReviewEdit from "./Components/ReviewEdit/ReviewEdit.jsx";
 
 function App() {
   return (
@@ -30,9 +30,10 @@ function App() {
         <Route path="/Review" element={<Review />} />
         <Route path="Login" element={<Login />} />
         <Route path="/signup" element={<SignUp />} />
-        <Route path="/ReviewAdd" element={<ReviewAdd />} />
-        <Route path="/ReviewDetail" element={<ReviewDetail />} />
-        <Route path="/jungfrau" element={<JungFrauDetail />} />
+        <Route path="/ReviewAdd/" element={<ReviewAdd />} />
+        <Route path="/ReviewList" element={<ReviewList />} />
+        <Route path="/ReviewEdit" element={<ReviewEdit />} />
+        <Route path="/JungFrauDetail" element={<JungFrauDetail />} />
         <Route path="/lakegeneva" element={<LakeGenevaDetail />} />
         <Route path="/lucerne" element={<LucerneDetail />} />
         <Route path="/eiffeltower" element={<EiffelDetail />} />
@@ -41,6 +42,7 @@ function App() {
         <Route path="/fuji" element={<FujiDetail />} />
         <Route path="/fushimiinarishrine" element={<FushimiDetail />} />
         <Route path="/tokyodisneyland" element={<DisneylandDetail />} />
+        <Route path="/reviewedit/:reviewId" element={<ReviewEdit />} />
       </Routes>
 
       <Footer />

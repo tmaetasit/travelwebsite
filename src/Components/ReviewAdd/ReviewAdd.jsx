@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FaStar } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
-import "./ReviewAdd.css";
+import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
+import "./ReviewAdd.css";
 
 const ReviewAdd = () => {
   const [reviewText, setReviewText] = useState("");
@@ -12,6 +12,7 @@ const ReviewAdd = () => {
   const [rating, setRating] = useState(0);
   const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
+  const { reviewId } = useParams();
 
   const countryLocations = {
     Switzerland: ["Jungfrau", "Lake Geneva", "Lucerne"],
@@ -19,15 +20,73 @@ const ReviewAdd = () => {
     Japan: ["Fuji", "Fushimi Inari", "Tokyo Disneyland"],
   };
 
+  useEffect(() => {
+    console.log(reviewId);
+    if (reviewId) {
+      const fetchReview = async () => {
+        try {
+          const response = await axios.get(
+            `http://localhost:7001/reviews/${reviewId}`
+          );
+          const review = response.data;
+          setSelectedCountry(review.country);
+          setSelectedLocation(review.location);
+          setRating(review.rating);
+          setReviewText(review.reviewText);
+        } catch (error) {
+          console.error("Failed to fetch review for editing", error);
+        }
+      };
+      fetchReview();
+    }
+  }, [reviewId]);
+
   const handleCountryChange = (e) => {
     const selected = e.target.value;
     setSelectedCountry(selected);
     setLocations(countryLocations[selected] || []);
-    setSelectedLocation(""); // รีเซ็ตสถานที่
+    setSelectedLocation("");
   };
 
   const handleRating = (index) => {
     setRating(index + 1);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setErrorMessage("");
+
+    if (!selectedCountry || !selectedLocation || !rating || !reviewText) {
+      setErrorMessage("Please complete all fields before submitting.");
+      return;
+    }
+
+    const reviewData = {
+      user_id: 2, // สมมติเป็น user ID
+      country: selectedCountry,
+      title: selectedLocation,
+      content: reviewText,
+      rating,
+      created_at: new Date().toISOString(), // เพิ่ม timestamp
+      updated_at: new Date().toISOString(),
+    };
+    console.log(reviewData);
+    try {
+      if (reviewId) {
+        await axios.put(
+          `http://localhost:7001/reviews/${reviewId}`,
+          reviewData
+        );
+        alert("Review updated successfully");
+      } else {
+        await axios.post("http://localhost:7001/reviews", reviewData);
+        alert("Review added successfully");
+      }
+      navigate("/ReviewList");
+    } catch (error) {
+      console.log(error);
+      setErrorMessage("Failed to submit the review. Please try again.");
+    }
   };
 
   const handleSaveDraft = () => {
@@ -41,41 +100,14 @@ const ReviewAdd = () => {
     alert("Draft saved successfully!");
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setErrorMessage("");
-
-    if (!selectedCountry || !selectedLocation || !rating || !reviewText) {
-      setErrorMessage("Please complete all fields before submitting.");
-      return;
-    }
-
-    const reviewData = {
-      country: selectedCountry,
-      location: selectedLocation,
-      rating,
-      reviewText,
-    };
-
-    try {
-      const response = await axios.post("http://localhost:7001/reviews/add", reviewData);
-      if (response.status === 200) {
-        alert("Review submitted successfully!");
-        navigate("/");
-      }
-    } catch (error) {
-      setErrorMessage("Failed to submit the review. Please try again.");
-    }
-  };
-
   return (
     <div className="container mt-5 pt-5" style={{ maxWidth: "900px" }}>
-      <h3 className="text-center mb-4">Add / Edit Review</h3>
       <div className="border p-4 rounded">
         <form onSubmit={handleSubmit}>
-          {/* Country Dropdown */}
           <div className="form-group mb-3">
-            <label htmlFor="country" className="form-label">Country</label>
+            <label htmlFor="country" className="form-label">
+              Country
+            </label>
             <select
               id="country"
               className="form-control"
@@ -91,10 +123,11 @@ const ReviewAdd = () => {
             </select>
           </div>
 
-          {/* Location Dropdown */}
           {selectedCountry && (
             <div className="form-group mb-3">
-              <label htmlFor="location" className="form-label">Location</label>
+              <label htmlFor="location" className="form-label">
+                Location
+              </label>
               <select
                 id="location"
                 className="form-control"
@@ -111,14 +144,15 @@ const ReviewAdd = () => {
             </div>
           )}
 
-          {/* Rating Stars */}
           <div className="form-group mb-3">
             <label className="form-label">Rating</label>
             <div className="star-rating">
               {[...Array(5)].map((_, index) => (
                 <FaStar
                   key={index}
-                  className={`star ${rating > index ? "text-warning" : "text-muted"}`}
+                  className={`star ${
+                    rating > index ? "text-warning" : "text-muted"
+                  }`}
                   onClick={() => handleRating(index)}
                   style={{ cursor: "pointer" }}
                 />
@@ -126,43 +160,35 @@ const ReviewAdd = () => {
             </div>
           </div>
 
-          {/* Review Text Area */}
           <div className="form-group mb-3">
-            <label htmlFor="reviewText" className="form-label">Review</label>
+            <label htmlFor="reviewText" className="form-label">
+              Review
+            </label>
             <textarea
               id="reviewText"
               className="form-control"
               rows="4"
               value={reviewText}
               onChange={(e) => setReviewText(e.target.value)}
-              placeholder="Write your review here..."
-            ></textarea>
+              placeholder="Write your review here"
+            />
           </div>
 
-          {/* Error Message */}
-          {errorMessage && <p className="text-danger text-center">{errorMessage}</p>}
+          {errorMessage && <p className="text-danger">{errorMessage}</p>}
 
-          {/* Submit Button */}
-          <button type="submit" className="btn btn-primary d-block w-100 mb-3">
-            Submit Review
-          </button>
-
-          {/* Additional Buttons */}
-          <div className="d-flex justify-content-between">
+          <div className="form-group d-flex justify-content-end">
             <button
-              className="btn btn-secondary w-48"
               type="button"
-              onClick={() => navigate("/")}
-            >
-              Cancel
-            </button>
-            <button
-              className="btn btn-success w-48"
-              type="button"
+              className="btn btn-secondary me-2"
               onClick={handleSaveDraft}
             >
               Save Draft
             </button>
+            <div>
+              <button type="submit" className="btn btn-primary">
+                {reviewId ? "Update Review" : "Submit Review"}
+              </button>
+            </div>
           </div>
         </form>
       </div>

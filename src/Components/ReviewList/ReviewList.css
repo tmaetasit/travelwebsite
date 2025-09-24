@@ -1,0 +1,159 @@
+/* General container */
+.review-container {
+  padding: 20px 15px;
+  max-width: 900px;
+  margin: 60px auto; /* เพิ่มระยะห่างจาก navbar */
+}
+
+/* Write review button */
+.write-review-button {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.write-review-button .btn {
+  font-size: 1rem;
+  padding: 10px 20px;
+}
+
+/* Review list styling */
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.review-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.review-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.review-content {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* Star rating styling */
+.star-rating .fa-star {
+  font-size: 1.1rem;
+  margin-right: 5px;
+}
+
+.text-warning {
+  color: #ffc107;
+}
+
+.text-muted {
+  color: #e4e5e9;
+}
+
+/* Review actions */
+.review-actions {
+  display: flex;
+  justify-content: flex-end; /* จัดปุ่มไว้ด้านขวา */
+  gap: 15px; /* ระยะห่างระหว่างปุ่ม */
+}
+
+.review-actions .btn {
+  font-size: 0.85rem;
+  padding: 8px 15px;
+}
+
+/* Modal overlay styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7); /* เปลี่ยนสีพื้นหลังให้เข้มขึ้น */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Modal content styling */
+.modal-content {
+  background: #343a40; /* สีพื้นหลังเข้ม */
+  color: #fff; /* สีข้อความเป็นขาว */
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+  border: 2px solid #ffc107; /* กรอบสีเหลืองสด */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* เพิ่มเงาเล็กน้อย */
+}
+
+.modal-content h5 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #fff; /* เปลี่ยนสีข้อความในหัวข้อเป็นขาว */
+}
+
+.modal-content p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: #fff; /* เปลี่ยนสีข้อความในคำถามเป็นขาว */
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-around;
+}
+
+.modal-actions .btn {
+  font-size: 0.9rem;
+  padding: 10px 20px;
+}
+
+/* ปรับปุ่มให้เหมาะสม */
+.modal-actions .btn-secondary {
+  background-color: #6c757d; /* ปุ่ม Cancel มีสีเทา */
+  border-color: #6c757d;
+}
+
+.modal-actions .btn-danger {
+  background-color: #dc3545; /* ปุ่ม Confirm สีแดง */
+  border-color: #dc3545;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .review-container {
+    padding: 10px;
+  }
+
+  .review-card {
+    padding: 10px;
+  }
+
+  .write-review-button .btn {
+    font-size: 0.9rem;
+    padding: 8px 15px;
+  }
+
+  .review-actions .btn {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+}
